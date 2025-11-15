@@ -49,8 +49,13 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
-    if (error.response?.status === 401) {
-      // On 401, check which session is invalid and clear it
+    const errorMessage = error.response?.data?.message || error.message || 'An error occurred';
+    const errors = error.response?.data?.errors || {};
+    
+    // Only redirect on 401 if we're NOT on the login/register page
+    // (401 on login means invalid credentials, not expired token)
+    if (error.response?.status === 401 && !error.config?.url.includes('/auth/')) {
+      // On 401 for protected routes, check which session is invalid and clear it
       const requestUrl = error.config?.url || '';
       if (requestUrl.includes('/mentor')) {
         localStorage.removeItem('token_mentor');
@@ -61,9 +66,6 @@ api.interceptors.response.use(
       }
       window.location.href = '/login';
     }
-    
-    const errorMessage = error.response?.data?.message || error.message || 'An error occurred';
-    const errors = error.response?.data?.errors || {};
     
     // Create error object that preserves response data
     const customError = new Error(errorMessage);

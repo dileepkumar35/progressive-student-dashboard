@@ -10,9 +10,6 @@ import {
   CircularProgress,
   Alert,
   Chip,
-  List,
-  ListItem,
-  ListItemText,
   LinearProgress,
   Button,
   Divider
@@ -130,14 +127,6 @@ const StudentDashboard = () => {
         }
       }
       
-      // Prepare recent activity
-      const recentActivity = activities.slice(0, 10).map(activity => ({
-        lessonTitle: activity.lessonTitle || 'Lesson',
-        courseTitle: activity.courseTitle || 'Course',
-        eventType: activity.eventType || 'study_session',
-        timestamp: activity.timestamp
-      }));
-      
       // Generate recommendations
       const recommendations = [];
       
@@ -172,7 +161,6 @@ const StudentDashboard = () => {
         },
         courseProgress,
         timeSeriesData,
-        recentActivity,
         recommendations
       };
       
@@ -208,7 +196,7 @@ const StudentDashboard = () => {
     );
   }
 
-  const { summary, courseProgress, timeSeriesData, recentActivity, recommendations } = dashboardData || {};
+  const { summary, courseProgress, timeSeriesData, recommendations } = dashboardData || {};
 
   // Safe defaults
   const safeSummary = summary || {
@@ -219,7 +207,6 @@ const StudentDashboard = () => {
   };
   const safeCourseProgress = courseProgress || [];
   const safeTimeSeriesData = timeSeriesData || [];
-  const safeRecentActivity = recentActivity || [];
   const safeRecommendations = recommendations || [];
 
   // Prepare data for donut chart - only include courses with actual study time
@@ -525,7 +512,7 @@ const StudentDashboard = () => {
             </Paper>
           </Grid>
 
-          {/* Recommendations & Recent Activity */}
+          {/* Recommendations & Donut Chart */}
           <Grid item xs={12} md={5}>
             {/* Recommendations */}
             {safeRecommendations.length > 0 ? (
@@ -588,55 +575,6 @@ const StudentDashboard = () => {
                 </Button>
               </Paper>
             ) : null}
-
-            {/* Recent Activity */}
-            <Paper sx={{ p: 3, borderRadius: 2 }}>
-              <Typography variant="h6" sx={{ mb: 2, fontWeight: 600, color: '#232536' }}>
-                Recent Activity
-              </Typography>
-              {safeRecentActivity.length === 0 ? (
-                <Box sx={{ textAlign: 'center', py: 4 }}>
-                  <Timer sx={{ fontSize: 60, color: '#e2e8f0', mb: 2 }} />
-                  <Typography variant="body2" color="text.secondary">
-                    No activity recorded yet
-                  </Typography>
-                </Box>
-              ) : (
-              <List>
-                {safeRecentActivity.slice(0, 5).map((activity, index) => (
-                  <React.Fragment key={index}>
-                    <ListItem sx={{ px: 0 }}>
-                      <ListItemText
-                        primary={activity.lessonTitle}
-                        secondary={
-                          <>
-                            <Typography component="span" variant="caption" display="block">
-                              {activity.courseTitle}
-                            </Typography>
-                            <Chip
-                              label={activity.eventType.replace('_', ' ')}
-                              size="small"
-                              sx={{
-                                mt: 0.5,
-                                backgroundColor: activity.eventType === 'lesson_completed' ? '#10b981' : '#ffda1b',
-                                color: activity.eventType === 'lesson_completed' ? 'white' : '#232536',
-                                fontSize: '0.7rem',
-                                height: 20
-                              }}
-                            />
-                            <Typography component="span" variant="caption" display="block" sx={{ mt: 0.5 }}>
-                              {new Date(activity.timestamp).toLocaleString()}
-                            </Typography>
-                          </>
-                        }
-                      />
-                    </ListItem>
-                    {index < safeRecentActivity.slice(0, 5).length - 1 && <Divider />}
-                  </React.Fragment>
-                ))}
-              </List>
-              )}
-            </Paper>
           </Grid>
         </Grid>
       </Container>

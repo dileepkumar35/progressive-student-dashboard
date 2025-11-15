@@ -133,18 +133,8 @@ docker-compose exec backend npm run seed
 ```
 
 5. **Access the application**
-- Frontend: http://localhost
+- Frontend: http://localhost:5173
 - Backend API: http://localhost:5000
-
----
-
-## 🔑 Demo Credentials
-
-| Role    | Email                    | Password    |
-|---------|--------------------------|-------------|
-| Student | student1@example.com     | password123 |
-| Student | student2@example.com     | password123 |
-| Mentor  | mentor@example.com       | password123 |
 
 ---
 
@@ -347,44 +337,6 @@ POST http://localhost:5000/api/auth/login
 
 ---
 
-## 🐛 Troubleshooting
-
-### MongoDB Connection Issues
-```bash
-# Check MongoDB logs
-docker-compose logs mongodb
-
-# Verify MongoDB is running
-docker ps
-
-# Restart MongoDB
-docker-compose restart mongodb
-```
-
-### Frontend Not Loading
-```bash
-# Check frontend logs
-docker-compose logs frontend
-
-# Rebuild frontend
-docker-compose up -d --build frontend
-```
-
-### Port Already in Use
-```bash
-# Stop all containers
-docker-compose down
-
-# Check which process is using the port
-netstat -ano | findstr :80
-netstat -ano | findstr :5000
-
-# Kill the process (replace PID)
-taskkill /PID <PID> /F
-```
-
----
-
 ## 📊 Data Model
 
 ### Users
@@ -461,13 +413,6 @@ npm install
 npm run dev
 ```
 
-**MongoDB:**
-```bash
-# Install MongoDB Community Edition
-# Start MongoDB service
-mongod --dbpath=C:\data\db
-```
-
 **Seed Data:**
 ```bash
 cd backend
@@ -499,16 +444,6 @@ npm run seed
 
 ---
 
-## 🎓 Evaluation Criteria Coverage
-
-| Criteria                          | Coverage | Details                                     |
-|-----------------------------------|----------|---------------------------------------------|
-| **Data Integrity (30%)**          | ✅ Full  | Accurate aggregates, edge cases handled     |
-| **UI Clarity (25%)**              | ✅ Full  | Responsive MUI design, Recharts visualizations |
-| **API Design & Tests (20%)**      | ✅ Full  | RESTful endpoints, validation, error handling |
-| **Code Quality & README (25%)**   | ✅ Full  | MVC structure, comprehensive documentation  |
-
----
 
 ## 🚧 Future Enhancements
 
@@ -522,29 +457,7 @@ npm run seed
 
 ---
 
-## 📝 License
-
-MIT License - feel free to use this project for learning or commercial purposes.
-
----
-
-## 👤 Author
-
-Built as a hiring task demonstrating full-stack development expertise.
-
 **Contact:**
-- GitHub: [Your GitHub Profile]
-- Email: [Your Email]
+- GitHub: [dileepkumar35](https://github.com/dileepkumar35)
+- Email: dileepmr35@gmail.com
 
----
-
-## 🙏 Acknowledgments
-
-- Design patterns inspired by gtl-mui reference components
-- Icons from Material-UI
-- Charts powered by Recharts
-- MongoDB for robust data storage
-
----
-
-**⭐ If you found this helpful, please star the repository!**

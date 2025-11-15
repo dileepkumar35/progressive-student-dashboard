@@ -68,10 +68,15 @@ const Login = () => {
         if (errors[name]) {
             setErrors(prev => ({ ...prev, [name]: '' }));
         }
+        // Clear server error when user starts typing
+        if (serverError) {
+            setServerError('');
+        }
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        e.stopPropagation();
 
         setLoading(true);
         setServerError('');
@@ -84,7 +89,7 @@ const Login = () => {
         if (result.success) {
             navigate('/dashboard');
         } else {
-            setServerError(result.message);
+            setServerError(result.message || 'Invalid email or password');
             if (result.errors) {
                 setErrors(result.errors);
             }
